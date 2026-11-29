@@ -58,6 +58,24 @@ button:hover{background:var(--p2)}button:disabled{opacity:.5;cursor:default}butt
 @keyframes fl{0%,100%{translate:0 0}50%{translate:0 -14px}}
 @media(max-width:900px){.hz-in{grid-template-columns:1fr;padding:22px 20px 60px}.sc{display:none}.hz-foot{left:20px}}
 @media(prefers-reduced-motion:reduce){.hz *{animation:none!important;transition:none!important}}
+/* ===== Portal de bodega: pestañas laterales ===== */
+.bp{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+.bs{position:sticky;top:0;height:100vh;background:rgba(255,255,255,.07);border-right:1px solid rgba(255,255,255,.15);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding:22px 16px;display:flex;flex-direction:column;gap:14px;color:#fff}
+.bs nav{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.nv b{margin-left:auto;background:rgba(255,255,255,.24);border-radius:20px;padding:1px 10px;font-size:12px}.nv b.al{background:#f0b429;color:#3a2a00}
+.bp>main{padding:26px 30px;max-width:1100px;width:100%}
+@media(max-width:860px){.bp{grid-template-columns:1fr}.bs{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:10px}.bs .sd-user,.bs .sd-logo b,.bs>small{display:none}.bs nav{flex-direction:row;overflow-x:auto;flex:1;margin:0}.bs .nv{width:auto;white-space:nowrap;padding:9px 12px}.bs .nv.out{margin:0}.bp>main{padding:16px 12px}}
+/* ===== Cartas de compromiso ===== */
+details.lab{background:#fff;color:var(--t);border-radius:14px;margin-bottom:12px;border-left:7px solid var(--p);box-shadow:0 10px 28px #0006,0 0 0 1px rgba(255,255,255,.3)}
+details.lab summary{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 18px;margin:0;font-weight:700;font-size:19px;color:var(--t);list-style:none}
+details.lab summary::-webkit-details-marker{display:none}details.lab summary b{background:#e6e8f8;color:var(--p2);border-radius:20px;padding:2px 12px;font-size:13px}
+details.lab[open] summary{border-bottom:1px solid #eceefb}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:16px 18px 18px}
+.cx{border:1.5px solid #d5d8ee;border-radius:12px;padding:12px 14px;background:#f8f9ff;display:flex;flex-direction:column;gap:9px}
+.cx-t b{font-size:15px}.sku{background:#FFEB3B;color:#111;font-weight:700;padding:1px 9px;border-radius:6px;margin-right:8px;white-space:nowrap}
+.cx-m{display:flex;gap:8px;flex-wrap:wrap}.pol{background:#e3f6ee;color:var(--ok);padding:3px 11px;border-radius:20px;font-size:13px}.lt{background:#e6e8f8;color:var(--p2);padding:3px 11px;border-radius:20px;font-size:13px}
+.vb{display:inline-block;background:var(--p);color:#fff;padding:9px 14px;border-radius:9px;font-weight:600;text-decoration:none;text-align:center;margin-top:auto}.vb:hover{background:var(--p2)}
+.ad-main details.lab{box-shadow:0 1px 3px rgba(27,33,84,.12)}
 /* ===== Comunicados ===== */
 .paper{background:#fff;color:#111;border:1px solid #d9dcef;border-radius:10px;padding:22px 26px;font:italic 16px/1.55 'Times New Roman',Georgia,serif;box-shadow:0 2px 10px #0002}
 .paper p{margin:0 0 14px}.paper .it{padding-left:34px}.paper ul{margin:6px 0 0;padding-left:26px}.paper li{margin:6px 0}
@@ -120,17 +138,36 @@ function tilt(){const sc=document.querySelector('.sc-in'),h=document.querySelect
 let S=[],CUR;
 const TK=()=>sessionStorage.tk;
 async function rpc(f,a){const r=await sb.rpc(f,{p_token:TK(),...a});if(r.error&&/SESION_EXPIRADA/.test(r.error.message)){salir();r.error.message='Tu sesión venció. Ingresa de nuevo.'}return r}
-function salir(){sessionStorage.clear();portal()}
+function salir(){sessionStorage.clear();PT='pend';CARTAS=null;portal()}
 async function ingresar(){const b=$('#lb').value,c=$('#lc').value;if(!b||!c)return alert('Elige tu bodega e ingresa la clave');
   const{data,error}=await sb.rpc('login_bodega',{p_bod:b,p_clave:c});if(error||!data.ok)return alert(error?error.message:data.error);
   sessionStorage.tk=data.token;sessionStorage.bod=data.bodega;portal()}
 async function portal(){
   if(!TK()){app.innerHTML=hero(`<h3>Ingreso de bodega</h3><select id="lb"><option value="">Elige tu bodega</option>${BOD.map(b=>`<option>${b}</option>`).join('')}</select><input id="lc" type="password" placeholder="Clave de tu bodega" onkeydown="event.key=='Enter'&&ingresar()"><button onclick="ingresar()">Ingresar</button><p class="mut">Tu usuario y clave inicial es el código de tu bodega. Si no puedes entrar, pide al administrador que la restablezca.</p>`,'Solicitudes, seguimiento y recepción de información entre las bodegas y logística.');return tilt()}
-  app.innerHTML='<div class="pt">'+head('Portal Logística Inversa',`<span class="tag">${sessionStorage.bod}</span><button class="ghost ic" onclick="salir()">${ico('out')} Salir</button>`)+'<main id="m"><p class="mut">Cargando…</p></main></div>';
+  app.innerHTML=`<div class="pt"><div class="bp"><aside class="bs"><div class="sd-logo"><img src="icon.jpg" alt=""><b>NEXOCORP</b></div>
+  <div class="sd-user"><div class="av" style="font-size:19px">${e(sessionStorage.bod)}</div><span>Bodega ${e(sessionStorage.bod)}</span><small>Portal Logística Inversa</small></div>
+  <nav id="bn"></nav><button class="nv out" onclick="salir()"><span>${ico('out')}</span>Salir</button><small style="text-align:center;opacity:.75;font-size:12px">Nexocorp - Logística</small></aside><main id="m"><p class="mut">Cargando…</p></main></div></div>`;
   const r=await rpc('bod_solicitudes',{});if(r.error)return $('#m').innerHTML='<div class="card">No se pudo cargar: '+e(r.error.message)+'</div>';
-  const k=s=>s.estado!='abierta'?2:s.procesado_at?1:0;S=r.data.sort((a,b)=>k(a)-k(b));const p=S.filter(s=>k(s)==0).length;
-  $('#m').innerHTML=`<div class="wel"><h2>👋 ${saludo()}, Bodega ${sessionStorage.bod}</h2><p>Bienvenido al Portal Logística Inversa · ${p?`Tienes ${p} solicitud(es) pendiente(s)`:'Estás al día 🎉'}${S.some(s=>s.estado!='abierta')?' · Las solicitudes cerradas se ocultan solas en 2 días':''}</p></div>`+(S.length?S.map(card).join(''):'<p class="mut">No hay solicitudes activas por ahora.</p>');
+  S=r.data||[];CARTAS=null;pview();
 }
+let PT='pend',CARTAS=null;
+const ptab=t=>{PT=t;pview()};
+function pview(){
+  const pend=S.filter(s=>s.estado=='abierta'&&!s.procesado_at),venc=S.filter(s=>s.estado!='abierta'&&!s.procesado_at),proc=S.filter(s=>s.procesado_at).sort((x,y)=>new Date(y.procesado_at)-new Date(x.procesado_at));
+  $('#bn').innerHTML=[['pend','clock','Pendientes',pend.length+venc.length,pend.length],['proc','check','Procesados',proc.length,0],['cartas','file','Cartas de compromiso',0,0]].map(([k,i,t,n,al])=>`<button class="nv ${PT==k?'on':''}" onclick="ptab('${k}')"><span>${ico(i)}</span>${t}${n?`<b class="${al?'al':''}">${n}</b>`:''}</button>`).join('');
+  if(PT=='cartas')return cartasView();
+  if(PT=='proc')return $('#m').innerHTML=`<div class="wel"><h2>✅ Procesados</h2><p>Lo que ya completaste. Se mantiene aquí hasta que la solicitud se cierra.</p></div>`+(proc.map(card).join('')||'<p class="mut">Aún no has procesado ninguna solicitud.</p>');
+  $('#m').innerHTML=`<div class="wel"><h2>👋 ${saludo()}, Bodega ${e(sessionStorage.bod)}</h2><p>Bienvenido al Portal Logística Inversa · ${pend.length?`Tienes ${pend.length} solicitud(es) pendiente(s)`:'Estás al día 🎉'}${venc.length?' · Las solicitudes cerradas se ocultan solas en 2 días':''}</p></div>`+(pend.concat(venc).map(card).join('')||'<p class="mut">No tienes solicitudes pendientes. 🎉</p>');
+}
+async function cartasView(){
+  $('#m').innerHTML=`<div class="wel"><h2>📄 Cartas de compromiso</h2><p>Busca por laboratorio, código o descripción y toca una carta para verla en PDF.</p></div><input id="cq" placeholder="🔍 Buscar laboratorio, código, descripción o lote…" oninput="cartasPint()"><div id="cc"><p class="mut">Cargando…</p></div>`;
+  if(!CARTAS){const r=await rpc('bod_cartas',{});if(r.error)return $('#cc').innerHTML='<div class="card">'+e(r.error.message)+'</div>';CARTAS=r.data||[]}
+  cartasPint();
+}
+const cartaCard=c=>`<div class="cx"><div class="cx-t">${c.codigo?`<span class="sku">${e(c.codigo)}</span>`:''}<b>${e(c.descripcion||'')}</b></div><div class="cx-m">${c.politica?`<span class="pol">↩ Política de devolución: <b>${e(c.politica)}</b></span>`:''}${c.lote?`<span class="lt">Lote: <b>${e(c.lote)}</b></span>`:''}</div><a class="vb" href="${e(c.pdf_url)}" target="_blank" rel="noopener">📄 Ver carta de compromiso</a></div>`;
+function cartasPint(){const q=($('#cq')?.value||'').trim().toLowerCase(),G={};
+  CARTAS.filter(c=>!q||[c.laboratorio,c.codigo,c.descripcion,c.lote].join(' ').toLowerCase().includes(q)).forEach(c=>(G[c.laboratorio]??=[]).push(c));
+  $('#cc').innerHTML=Object.keys(G).sort((x,y)=>x.localeCompare(y)).map((l,i)=>`<details class="lab" ${q||i==0?'open':''}><summary><span>🧪 ${e(l)}</span><b>${G[l].length} carta${G[l].length>1?'s':''}</b></summary><div class="cg">${G[l].map(cartaCard).join('')}</div></details>`).join('')||'<p class="mut">No hay cartas para mostrar.</p>'}
 const fx=d=>d?new Date(d+'T00:00').toLocaleDateString('es-BO',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).toUpperCase():'';
 const fc=d=>new Date(d+'T00:00').toLocaleDateString('es-BO',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).toUpperCase();
 const GR=['B3','B5','B8'],CIU={B3:'La Paz',B5:'Oruro',B8:'Cobija'},gOf=b=>String(b||'').slice(0,2).toUpperCase();
@@ -230,12 +267,12 @@ async function send(id,empty){
 }
 
 /* ================= PANEL ADMIN (#admin) ================= */
-const VER='21-nov · comunicados bajas + dashboard';
-const IC={plus:'<path d="M12 5v14M5 12h14"/>',mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',list:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',box:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',key:'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'};
+const VER='28-nov · pestañas bodega + cartas de compromiso';
+const IC={plus:'<path d="M12 5v14M5 12h14"/>',mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',list:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',box:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',key:'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',file:'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'};
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
-const NAVI=[['nueva','plus','Nueva solicitud'],['com','mega','Comunicados DEV'],['lista','list','Solicitudes'],['dash','chart','Dashboard'],['oper','box','Operador'],['contactos','phone','Contactos'],['accesos','key','Accesos bodega']];
+const NAVI=[['nueva','plus','Nueva solicitud'],['com','mega','Comunicados DEV'],['cartas','file','Cartas de compromiso'],['lista','list','Solicitudes'],['dash','chart','Dashboard'],['oper','box','Operador'],['contactos','phone','Contactos'],['accesos','key','Accesos bodega']];
 const act=k=>document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
-function go(k){({nueva,lista,com:comunicados,dash,oper,contactos,accesos})[k]()}
+function go(k){({nueva,lista,com:comunicados,cartas:cartasAdmin,dash,oper,contactos,accesos})[k]()}
 async function admin(){
   const{data:{session}}=await sb.auth.getSession();
   if(!session){app.innerHTML=hero(`<h3>Acceso administrador / operador</h3><input id="em" placeholder="Correo"><input id="pw" type="password" placeholder="Contraseña" onkeydown="event.key=='Enter'&&login()"><button onclick="login()">Ingresar</button>`,'Panel de control: solicitudes, seguimiento por bodega y recepción.');return tilt()}
@@ -461,6 +498,31 @@ function sg(f){
   <tbody>${L.map(x=>`<tr><td style="padding:8px"><b>${x.bodega}</b></td><td>${stt(x)}</td>${info?`<td>${t(x.procesado_at)}</td><td>${e(x.respuesta||'–')}</td><td>${t(x.recibido_at)}</td>`:`<td>${t(x.visto_at)}</td><td>${t(x.procesado_at)}</td><td>${t(x.recibido_at)}</td>`}<td style="padding:6px">${acc(x)}</td></tr>`).join('')||'<tr><td colspan="6" style="padding:14px" class="mut">Sin bodegas en este filtro.</td></tr>'}</tbody></table></div>
   ${info?'':`<h3>Datos enviados · ${R.length} filas</h3><div class="tw"><table><thead><tr>${COL.map(c=>`<th>${c.replace('_',' ').toUpperCase()}</th>`).join('')}</tr></thead><tbody>${R.map(x=>`<tr>${COL.map(c=>`<td style="padding:8px">${e(x[c])}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}`;
 }
+
+/* ---- Cartas de compromiso (admin) ---- */
+const POL=['En el mes','1 mes antes','2 meses antes','3 meses antes','4 meses antes','6 meses antes','1 año antes'];let CA=[];
+async function cartasAdmin(){act('cartas');
+  const r=await sb.from('cartas').select('*').order('laboratorio');
+  if(r.error)return $('#m').innerHTML='<div class="card">'+e(r.error.message)+'<br>¿Ya ejecutaste migracion_12_cartas.sql?</div>';
+  CA=r.data||[];const labs=[...new Set(CA.map(c=>c.laboratorio))].sort();
+  $('#m').innerHTML=`<h2>📄 Cartas de compromiso</h2><p class="mut">Sube el PDF de Torre de Control. Las bodegas lo ven agrupado por laboratorio, con su código, descripción, política de devolución y lote.</p>
+  <div class="card"><h3>Subir carta</h3>
+  <div class="g2"><div><label class="mut">Laboratorio</label><input id="ca_lab" list="ca_labs" placeholder="Ej. LABORATORIOS BAGÓ"><datalist id="ca_labs">${labs.map(l=>`<option value="${e(l)}">`).join('')}</datalist></div>
+  <div><label class="mut">Política de devolución</label><select id="ca_pol"><option value="">— Elegir —</option>${POL.map(p=>`<option>${p}</option>`).join('')}</select></div></div>
+  <div class="g2"><div><label class="mut">Código SKU</label><input id="ca_cod" placeholder="Ej. 125458"></div><div><label class="mut">Descripción</label><input id="ca_des" placeholder="Ej. PARACETAMOL 500 MG x 100"></div></div>
+  <div class="g2"><div><label class="mut">Lote</label><input id="ca_lote" placeholder="Ej. L2301A"></div><div><label class="mut">Carta en PDF</label><input id="ca_pdf" type="file" accept="application/pdf,.pdf"></div></div>
+  <button onclick="cartaSubir()">⬆️ Subir carta</button></div>
+  <h3>Cartas cargadas (${CA.length})</h3><div id="cal"></div>`;
+  const G={};CA.forEach(c=>(G[c.laboratorio]??=[]).push(c));
+  $('#cal').innerHTML=Object.keys(G).sort((x,y)=>x.localeCompare(y)).map(l=>`<details class="lab"><summary><span>🧪 ${e(l)}</span><b>${G[l].length} carta${G[l].length>1?'s':''}</b></summary><div class="cg">${G[l].map(c=>cartaCard(c).replace('</div></div><a','</div></div><div class="row" style="margin-top:auto"><a').replace('</a></div>',`</a><button class="ghost" style="padding:8px 12px" onclick="cartaDel('${c.id}','${e(c.pdf_path||'')}')">Eliminar</button></div></div>`)).join('')}</div></details>`).join('')||'<p class="mut">Aún no hay cartas cargadas.</p>';
+}
+async function cartaSubir(){const v=i=>$(i).value.trim()||null,lab=v('#ca_lab'),f=$('#ca_pdf').files[0];
+  if(!lab||!f)return alert('Escribe el laboratorio y elige el PDF');if(!/\.pdf$/i.test(f.name))return alert('El archivo debe ser un PDF');
+  if(!$('#ca_pol').value&&!confirm('No elegiste la política de devolución. ¿Subir la carta sin ella?'))return;
+  const p='cartas/'+Date.now()+'_'+f.name.replace(/[^\w.]/g,'_'),u=await sb.storage.from('docs').upload(p,f,{contentType:'application/pdf'});if(u.error)return alert(u.error.message);
+  const r=await sb.from('cartas').insert({laboratorio:lab,codigo:v('#ca_cod'),descripcion:v('#ca_des'),politica:$('#ca_pol').value||null,lote:v('#ca_lote'),pdf_url:sb.storage.from('docs').getPublicUrl(p).data.publicUrl,pdf_path:p});
+  r.error?alert(r.error.message+'\n¿Ya ejecutaste migracion_12_cartas.sql?'):cartasAdmin()}
+async function cartaDel(id,path){if(!confirm('¿Eliminar esta carta? Las bodegas dejarán de verla.'))return;if(await prot('admin_eliminar_carta',{p_id:id})){if(path)sb.storage.from('docs').remove([path]);cartasAdmin()}}
 
 /* ---- Comunicados DEV ---- */
 const getCom=()=>{const c={plantilla:'dev',asunto:$('#cm_asunto').value.trim(),regionales:$('#cm_reg').value.trim(),nota:$('#cm_nota').value.trim(),proveedores:$('#cm_prov').value.trim(),extras:$('#cm_ext').value.trim()};
