@@ -98,6 +98,34 @@ details.lab[open] summary{border-bottom:1px solid #eceefb}
 @media(max-width:1000px){.cr{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}}
 @media(max-width:860px){.ct{min-width:0}.ct thead{display:none}.ct,.ct tbody,.ct tr,.ct td{display:block}.ct tr{padding:10px 12px;border-bottom:8px solid #eceefb}.ct td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:10px;align-items:center}.ct td:before{content:attr(data-l);font-size:12px;color:var(--m);font-weight:600;text-transform:uppercase}.ct-w{max-height:none}}
 @media(prefers-reduced-motion:reduce){.tile-l,.ct tbody tr{animation:none!important;transition:none!important}}
+/* ===== Políticas de devolución (formato NAF) ===== */
+.nf{background:#fff;color:var(--t);border-radius:18px;padding:18px;box-shadow:0 14px 36px #0007,0 0 0 1px rgba(255,255,255,.3)}
+.ad-main .nf{box-shadow:0 1px 3px rgba(27,33,84,.12)}
+.nf-f{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:14px;align-items:center}
+.fl{position:relative;display:block;border:1.5px solid #cfd3ee;border-radius:12px;padding:14px 12px 4px;background:#fff;transition:border-color .15s,box-shadow .15s}
+.fl span{position:absolute;top:-9px;left:10px;background:#fff;padding:0 6px;font-size:12px;font-weight:700;color:var(--p2);letter-spacing:.05em;text-transform:uppercase}
+.fl input{border:0;margin:0;padding:7px 2px;font-size:16px;background:transparent}.fl input:focus{outline:0}.fl:focus-within{border-color:var(--p);box-shadow:0 0 0 3px #5046e533}
+.tg{display:flex;align-items:center;gap:8px;font-weight:600;cursor:pointer;padding:8px 4px;white-space:nowrap}.tg input{width:auto;margin:0}
+.pt .nf .mut{color:var(--m)}.nf-b{margin:12px 2px 8px;font-size:14px;color:var(--m);min-height:20px}.nf-b b{color:var(--t)}
+.nf-g{overflow:auto;max-height:46vh;border-radius:12px;border:1px solid #e1e4f5}
+.nf-t,.nf-p{min-width:0}.nf-t tbody tr{cursor:pointer;animation:none}.nf-p tbody tr{animation:none}
+.nf-t tbody tr:hover{background:#eef0ff}.nf-t tbody tr.sel,.nf-t tbody tr.sel:hover{background:var(--p)!important;color:#fff}.nf-t tr.sel .lt{background:rgba(255,255,255,.22);color:#fff}
+.pp{display:inline-block;padding:3px 11px;border-radius:20px;font-weight:700;font-size:12.5px;white-space:nowrap}
+.pp.r{background:#fde8e6;color:#b3261e}.pp.i{background:#e6e8f8;color:#3a35c4}.pp.b{background:#e3f0ff;color:#1b5fb4}.pp.a{background:#fff3cd;color:#8a6100}.pp.p{background:#efe6fb;color:#6b2fb3}.pp.g{background:#eee;color:#666}
+.rd{display:inline-block;width:12px;height:12px;border-radius:50%;background:#e01e37;vertical-align:middle;animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(224,30,55,.55)}70%{box-shadow:0 0 0 9px rgba(224,30,55,0)}100%{box-shadow:0 0 0 0 rgba(224,30,55,0)}}
+.nf-e{text-align:center;padding:38px 12px}.nf-e .ini{margin:0 auto 12px;font-size:26px}.nf-e p{margin:4px 0}
+.nf-d{margin-top:16px;border-top:2px dashed #dfe2f5;padding-top:14px;animation:rise .3s both}
+.nf-dh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px;font-size:17px}
+.nf-dg{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}.nf-dg h4{margin:0 0 8px;color:var(--p2);text-transform:uppercase;font-size:13px;letter-spacing:.06em}
+.nf-p tr.cl{cursor:pointer;background:#fff6f7}.nf-p tr.cl:hover{background:#ffe9ec}
+.nf-ic{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:start}.ic{border:1.5px solid #d5d8ee;border-radius:12px;padding:8px 12px;background:#f8f9ff}
+.ic small{display:block;color:var(--m);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}.ic b{font-size:14px}
+.ov{position:fixed;inset:0;background:rgba(8,10,40,.72);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);display:grid;place-items:center;z-index:98;padding:16px}
+.mo{background:#fff;color:var(--t);border-radius:18px;padding:20px 22px;width:min(980px,100%);max-height:90vh;overflow:auto;box-shadow:0 24px 60px #000a;animation:rise .25s both}
+.mo-h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;margin-bottom:12px}.mo-h h3{margin:2px 0 4px}.mo-h small{color:var(--p2);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:12px}
+@media(max-width:900px){.nf-f{grid-template-columns:1fr}.nf-dg{grid-template-columns:1fr}.nf-ic{grid-template-columns:1fr 1fr}.nf{padding:12px}}
+@media(prefers-reduced-motion:reduce){.rd{animation:none}}
 /* ===== Comunicados ===== */
 .paper{background:#fff;color:#111;border:1px solid #d9dcef;border-radius:10px;padding:22px 26px;font:italic 16px/1.55 'Times New Roman',Georgia,serif;box-shadow:0 2px 10px #0002}
 .paper p{margin:0 0 14px}.paper .it{padding-left:34px}.paper ul{margin:6px 0 0;padding-left:26px}.paper li{margin:6px 0}
@@ -160,7 +188,7 @@ function tilt(){const sc=document.querySelector('.sc-in'),h=document.querySelect
 let S=[],CUR;
 const TK=()=>sessionStorage.tk;
 async function rpc(f,a){const r=await sb.rpc(f,{p_token:TK(),...a});if(r.error&&/SESION_EXPIRADA/.test(r.error.message)){salir();r.error.message='Tu sesión venció. Ingresa de nuevo.'}return r}
-function salir(){sessionStorage.clear();PT='pend';CARTAS=null;CLAB=null;CLET='';portal()}
+function salir(){sessionStorage.clear();PT='pend';CARTAS=null;portal()}
 async function ingresar(){const b=$('#lb').value,c=$('#lc').value;if(!b||!c)return alert('Elige tu bodega e ingresa la clave');
   const{data,error}=await sb.rpc('login_bodega',{p_bod:b,p_clave:c});if(error||!data.ok)return alert(error?error.message:data.error);
   sessionStorage.tk=data.token;sessionStorage.bod=data.bodega;portal()}
@@ -176,41 +204,61 @@ let PT='pend',CARTAS=null;
 const ptab=t=>{PT=t;pview()};
 function pview(){
   const pend=S.filter(s=>s.estado=='abierta'&&!s.procesado_at),venc=S.filter(s=>s.estado!='abierta'&&!s.procesado_at),proc=S.filter(s=>s.procesado_at).sort((x,y)=>new Date(y.procesado_at)-new Date(x.procesado_at));
-  $('#bn').innerHTML=[['pend','clock','Pendientes',pend.length+venc.length,pend.length],['proc','check','Procesados',proc.length,0],['cartas','file','Cartas de compromiso',0,0]].map(([k,i,t,n,al])=>`<button class="nv ${PT==k?'on':''}" onclick="ptab('${k}')"><span>${ico(i)}</span>${t}${n?`<b class="${al?'al':''}">${n}</b>`:''}</button>`).join('');
+  $('#bn').innerHTML=[['pend','clock','Pendientes',pend.length+venc.length,pend.length],['proc','check','Procesados',proc.length,0],['cartas','file','Políticas de devolución',0,0]].map(([k,i,t,n,al])=>`<button class="nv ${PT==k?'on':''}" onclick="ptab('${k}')"><span>${ico(i)}</span>${t}${n?`<b class="${al?'al':''}">${n}</b>`:''}</button>`).join('');
   if(PT=='cartas')return cartasView();
   if(PT=='proc')return $('#m').innerHTML=`<div class="wel"><h2>✅ Procesados</h2><p>Lo que ya completaste. Se mantiene aquí hasta que la solicitud se cierra.</p></div>`+(proc.map(card).join('')||'<p class="mut">Aún no has procesado ninguna solicitud.</p>');
   $('#m').innerHTML=`<div class="wel"><h2>👋 ${saludo()}, Bodega ${e(sessionStorage.bod)}</h2><p>Bienvenido al Portal Logística Inversa · ${pend.length?`Tienes ${pend.length} solicitud(es) pendiente(s)`:'Estás al día 🎉'}${venc.length?' · Las solicitudes cerradas se ocultan solas en 2 días':''}</p></div>`+(pend.concat(venc).map(card).join('')||'<p class="mut">No tienes solicitudes pendientes. 🎉</p>');
 }
-let CLAB=null,CLET='',CNAMES=[];
 const nrm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-const POLM={'en el mes':0,'1 mes antes':1,'2 meses antes':2,'3 meses antes':3,'4 meses antes':4,'6 meses antes':6,'1 año antes':12};
 const diasA=v=>Math.ceil((new Date(v+'T00:00')-new Date(hoyL()+'T00:00'))/864e5);
-async function cartasView(){
-  $('#m').innerHTML=`<div class="wel cv"><h2>📄 Cartas de compromiso</h2><p>Busca el laboratorio y revisa sus productos, la política de devolución y la carta en PDF.</p>
-  <div class="sbx"><span style="font-size:20px">🔍</span><input id="cq" value="${e(CLAB||'')}" placeholder="Escribe el laboratorio…" autocomplete="off" oninput="CLAB=null;cartasPint()" onkeydown="cartasKey(event)"><button class="ghost" id="cx" hidden onclick="cartasBack()">✕</button></div></div><div id="cc"><p class="mut">Cargando…</p></div>`;
-  if(!CARTAS){const r=await rpc('bod_cartas',{});if(r.error)return $('#cc').innerHTML='<div class="card">'+e(r.error.message)+'</div>';CARTAS=r.data||[]}
-  cartasPint();
-}
-function cartasBack(){CLAB=null;CLET='';$('#cq').value='';cartasPint();$('#cq').focus()}
-function cartasOpen(i){CLAB=CNAMES[i];$('#cq').value=CLAB;cartasPint();scrollTo({top:0,behavior:'smooth'})}
-function cartasLet(l){CLET=CLET==l?'':l;cartasPint()}
-function cartasKey(ev){if(ev.key!='Enter')return;const q=nrm($('#cq').value),i=CNAMES.findIndex(n=>nrm(n).includes(q));if(i>=0&&q)cartasOpen(i)}
-const vchip=v=>{const d=diasA(v);return d<0?'<span class="vc r">Vencido</span>':d<=90?`<span class="vc a">Vence en ${d} d</span>`:''};
-function polCell(c){if(!c.politica)return'—';const n=POLM[String(c.politica).toLowerCase()];let ref='';
-  if(n!=null&&c.fecha_vencimiento){if(n>0){const d=new Date(c.fecha_vencimiento+'T00:00');d.setMonth(d.getMonth()-n);ref=`<small>Referencia: ${fd(d.toLocaleDateString('en-CA'))}</small>`}else ref='<small>Dentro del mes del vencimiento</small>'}
-  const meter=n!=null?`<div class="mt" title="${n?n+' mes(es) antes del vencimiento':'En el mes del vencimiento'}"><i style="left:${Math.min(93,(12-n)/12*100)}%"></i><em></em></div>`:'';
-  return `<span class="pl">↩ ${e(c.politica.toUpperCase())}</span>${meter}${ref}`}
-function cartasPint(){
-  const G={};(CARTAS||[]).forEach(c=>(G[c.laboratorio]??=[]).push(c));CNAMES=Object.keys(G).sort((x,y)=>x.localeCompare(y));
-  const q=nrm($('#cq').value);$('#cx').hidden=!q&&!CLAB;
-  if(CLAB&&G[CLAB]){const R=G[CLAB],por=R.filter(c=>c.fecha_vencimiento&&diasA(c.fecha_vencimiento)>=0&&diasA(c.fecha_vencimiento)<=90).length;
-    return $('#cc').innerHTML=`<button class="ghost ic" onclick="cartasBack()">← Todos los laboratorios</button>
-    <div class="lv-h"><div class="ini">${e(nrm(CLAB)[0]||'#').toUpperCase()}</div><div><h2>🧪 ${e(CLAB)}</h2><p>${R.length} producto${R.length>1?'s':''} con carta${por?` · <b style="color:#ffd23d">${por} por vencer (≤ 90 días)</b>`:''}</p></div></div>
-    <div class="ct-w"><table class="ct"><thead><tr><th>Código</th><th>Descripción</th><th>Lote</th><th>Vencimiento</th><th>Política de devolución</th><th>Carta</th></tr></thead><tbody>${R.map((c,i)=>`<tr style="--i:${i}"><td data-l="Código"><span class="sku">${e(c.codigo||'—')}</span></td><td data-l="Descripción"><b>${e(c.descripcion||'')}</b></td><td data-l="Lote">${c.lote?`<span class="lt">${e(c.lote)}</span>`:'—'}</td><td data-l="Vencimiento">${c.fecha_vencimiento?`<span>${fd(c.fecha_vencimiento)}</span>${vchip(c.fecha_vencimiento)}`:'—'}</td><td data-l="Política">${polCell(c)}</td><td data-l="Carta"><a class="vb s" href="${e(c.pdf_url)}" target="_blank" rel="noopener">📄 Ver carta</a></td></tr>`).join('')}</tbody></table></div>`}
-  const letras=[...new Set(CNAMES.map(n=>(nrm(n)[0]||'#').toUpperCase()))],L=CNAMES.filter(n=>(!q||nrm(n).includes(q))&&(!CLET||(nrm(n)[0]||'#').toUpperCase()==CLET));
-  $('#cc').innerHTML=`<div class="az">${letras.map(l=>`<button class="${CLET==l?'on':''}" onclick="cartasLet('${l}')">${l}</button>`).join('')}</div>
-  <div class="lg-g">${L.map((n,i)=>{const R=G[n],por=R.filter(c=>c.fecha_vencimiento&&diasA(c.fecha_vencimiento)>=0&&diasA(c.fecha_vencimiento)<=90).length;
-    return `<button class="tile-l" style="--i:${i}" onclick="cartasOpen(${CNAMES.indexOf(n)})"><div class="ini">${e((nrm(n)[0]||'#').toUpperCase())}</div><b>${e(n)}</b><small>${R.length} producto${R.length>1?'s':''}${por?` · <span class="al">⚠ ${por} por vencer</span>`:''}</small></button>`}).join('')||'<p class="mut">No hay laboratorios que coincidan.</p>'}</div>`}
+const vchip=v=>{const d=diasA(v);return d<0?'<span class="vc r">Vencido</span>':d<=30?`<span class="vc a">${d} d</span>`:''};
+function cartasView(){$('#m').innerHTML=`<div class="wel"><h2>📄 Políticas de devolución</h2><p>Consulta la política de cada artículo, sus proveedores y las cartas de compromiso: lote, vencimiento y fecha límite para devolver.</p></div><div id="pvh"></div>`;polView('#pvh','portal')}
+
+/* ---- Políticas de devolución · formato NAF (portal y vista de prueba del admin) ---- */
+let PV={rows:[],total:0,sel:null,det:null,upd:null,mode:'portal',seq:0},polT;
+const polApi=(fn,a)=>PV.mode=='admin'?sb.rpc('admin_pol_'+fn,a):rpc('pol_'+fn,a);
+const polCls=p=>{p=String(p||'').toUpperCase();return !p?'g':p.includes('SIN DEV')?'r':(p=='EN EL MES'||p=='EN EL DIA')?'i':/(MES|MESES|ANO) ANTES/.test(p)?'b':p=='NEGOCIABLE'?'a':'p'};
+const polTxt=p=>p||'SIN DATO';
+const fmV=v=>!v?'–':String(v).slice(8,10)=='01'?`${String(v).slice(5,7)}/${String(v).slice(0,4)}`:fd(String(v).slice(0,10));
+const icd=(t,v)=>`<div class="ic"><small>${t}</small><b>${v}</b></div>`;
+function polView(el,mode){PV={rows:[],total:0,sel:null,det:null,upd:null,mode,seq:0};
+  $(el).innerHTML=`<div class="nf"><div class="nf-f">
+  <label class="fl"><span>Laboratorio</span><input id="pf_lab" autocomplete="off" oninput="polBus()" placeholder="Ej. GENERICOS"></label>
+  <label class="fl"><span>Proveedor</span><input id="pf_pro" autocomplete="off" oninput="polBus()" placeholder="Ej. MHEDICAL"></label>
+  <label class="fl"><span>Artículo</span><input id="pf_art" autocomplete="off" oninput="polBus()" placeholder="Nombre o código"></label>
+  <label class="tg"><input type="checkbox" id="pf_car" onchange="polBus()"><span class="rd"></span> Solo con carta</label></div>
+  <div class="nf-b" id="pf_n"></div><div id="pf_g"></div><div id="pf_d"></div></div>`;polPint()}
+function polBus(){clearTimeout(polT);polT=setTimeout(polGo,350)}
+async function polGo(){const t=i=>$(i).value.trim(),a={p_lab:t('#pf_lab'),p_prove:t('#pf_pro'),p_art:t('#pf_art'),p_carta:$('#pf_car').checked},seq=++PV.seq;
+  if(a.p_lab.length<2&&a.p_prove.length<2&&a.p_art.length<2&&!a.p_carta){PV.rows=[];PV.total=0;PV.sel=null;PV.det=null;return polPint()}
+  if(a.p_lab.length<2)a.p_lab='';if(a.p_prove.length<2)a.p_prove='';if(a.p_art.length<2)a.p_art='';
+  $('#pf_n').innerHTML='Buscando…';const r=await polApi('buscar',a);if(seq!=PV.seq)return;
+  if(r.error){$('#pf_n').textContent=r.error.message;return}
+  PV.rows=r.data.filas||[];PV.total=r.data.total||0;PV.upd=r.data.actualizado;PV.sel=null;PV.det=null;polPint()}
+function polPint(){const n=PV.rows.length,tot=PV.total;
+  $('#pf_n').innerHTML=n?`<b>${tot.toLocaleString('es-BO')}</b> artículo${tot!=1?'s':''}${tot>n?` · mostrando los primeros ${n}: afina la búsqueda`:''}${PV.upd?` · Base actualizada ${fh(PV.upd)}`:''}`:'';
+  $('#pf_g').innerHTML=n?`<div class="nf-g"><table class="ct nf-t"><thead><tr><th>No Arti</th><th>Nombre Arti</th><th>Lab</th><th>Laboratorio</th><th>Política</th><th></th></tr></thead><tbody>${PV.rows.map((x,i)=>`<tr onclick="polSel(${i})"><td data-l="No Arti"><span class="sku">${e(x.no_arti)}</span></td><td data-l="Artículo"><b>${e(x.nombre_arti)}</b></td><td data-l="Lab"><span class="lt">${e(x.codigo_lab||'')}</span></td><td data-l="Laboratorio">${e(x.nombre_lab||'')}</td><td data-l="Política"><span class="pp ${polCls(x.politica)}">${e(polTxt(x.politica))}</span></td><td data-l="Carta">${x.carta?'<span class="rd" title="Tiene carta de compromiso"></span>':''}</td></tr>`).join('')}</tbody></table></div>`
+   :`<div class="nf-e"><div class="ini">🔎</div><p><b>Busca por laboratorio, proveedor o artículo</b></p><p class="mut">Escribe al menos 2 letras. Los artículos con <span class="rd"></span> tienen carta de compromiso.</p></div>`;
+  polDet()}
+async function polSel(i){PV.sel=i;PV.det=null;document.querySelectorAll('.nf-t tbody tr').forEach((t,j)=>t.classList.toggle('sel',j==i));polDet();
+  const r=await polApi('detalle',{p_art:PV.rows[i].no_arti});if(PV.sel!=i)return;if(r.error)return alert(r.error.message);PV.det=r.data;polDet();
+  setTimeout(()=>$('#pf_d').scrollIntoView({behavior:'smooth',block:'nearest'}),60)}
+function polDet(){const el=$('#pf_d');if(PV.sel==null){el.innerHTML='';return}
+  const x=PV.rows[PV.sel],d=PV.det;if(!d){el.innerHTML='<div class="nf-d"><p class="mut">Cargando proveedores…</p></div>';return}
+  const cartas=d.carta||[],cs=new Set(cartas.map(c=>c.no_prove)),mp=new Map();
+  (d.prove||[]).forEach(p=>mp.set(p.no_prove+'|'+(p.numero_site||''),{no:p.no_prove,nom:p.nombre_prove,site:p.numero_site,pol:p.politica}));
+  cartas.forEach(c=>{if(![...mp.values()].some(v=>v.no==c.no_prove))mp.set(c.no_prove+'|',{no:c.no_prove,nom:c.nombre_prove,site:null,pol:c.politica})});
+  const P=[...mp.values()].sort((a,b)=>String(a.nom).localeCompare(String(b.nom)));
+  el.innerHTML=`<div class="nf-d"><div class="nf-dh"><span class="sku">${e(x.no_arti)}</span><b>${e(x.nombre_arti)}</b></div><div class="nf-dg"><div><h4>Proveedores</h4>
+  ${P.length?`<div class="nf-g" style="max-height:none"><table class="ct nf-p"><thead><tr><th>Proveedor</th><th>Código</th><th>Site</th><th>Política</th><th></th></tr></thead><tbody>${P.map(v=>`<tr ${cs.has(v.no)?`class="cl" onclick="polCarta('${e(v.no)}')"`:''}><td data-l="Proveedor">${e(v.nom)}</td><td data-l="Código">${e(v.no)}</td><td data-l="Site">${e(v.site||'—')}</td><td data-l="Política"><span class="pp ${polCls(v.pol)}">${e(polTxt(v.pol))}</span></td><td>${cs.has(v.no)?'<span class="rd" title="Ver carta"></span>':''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Este artículo no tiene política por proveedor: aplica la política del laboratorio.</p>'}
+  ${cs.size?'<p class="mut" style="margin:8px 0 0;font-size:13px">Toca una fila con <span class="rd"></span> para ver la carta: lote, vencimiento y devolver hasta.</p>':''}</div>
+  <div class="nf-ic">${icd('Política del laboratorio',`<span class="pp ${polCls(x.politica)}">${e(polTxt(x.politica))}</span>`)}${icd('Laboratorio',e(x.nombre_lab||'—'))}${icd('Tipo de negocio',e(x.tipo_nego||'—'))}${icd('Última modificación',`${e(x.usuario||'—')}${x.f_ultima_modifica?' · '+fh(x.f_ultima_modifica):''}`)}</div></div></div>`}
+function polCarta(no){const d=PV.det,x=PV.rows[PV.sel],C=(d.carta||[]).filter(c=>c.no_prove==no).sort((a,b)=>String(b.f_ultima_modifica).localeCompare(String(a.f_ultima_modifica)));if(!C.length)return;
+  const dh=v=>{if(!v)return'–';const n=diasA(String(v).slice(0,10));return `<b>${fmV(v)}</b>${n<0?' <span class="vc r">Vencido</span>':n<=30?` <span class="vc a">${n} d</span>`:''}`};
+  const m=document.createElement('div');m.className='ov';m.onclick=ev=>{if(ev.target==m)m.remove()};
+  m.innerHTML=`<div class="mo"><div class="mo-h"><div><small>Consulta carta compromiso</small><h3>${e(x.nombre_arti)}</h3><span class="mut">Proveedor: <b>${e(C[0].nombre_prove)}</b></span></div><button class="ghost" onclick="this.closest('.ov').remove()">✕</button></div>
+  <div class="nf-g" style="max-height:52vh"><table class="ct nf-p"><thead><tr><th>Fecha ingreso</th><th>No lote</th><th>Fecha vencimiento</th><th>Política devolución</th><th>Devolver hasta</th><th>Observaciones</th></tr></thead><tbody>${C.map(c=>`<tr><td data-l="Fecha ingreso">${c.f_ultima_modifica?fd(String(c.f_ultima_modifica).slice(0,10)):'–'}</td><td data-l="No lote"><span class="lt">${e(c.no_lote||'–')}</span></td><td data-l="Vencimiento">${fmV(c.f_vencimiento)}</td><td data-l="Política"><span class="pp ${polCls(c.politica)}">${e(polTxt(c.politica))}</span></td><td data-l="Devolver hasta">${dh(c.f_devolucion)}</td><td data-l="Observaciones">${e(c.observacion||'')}</td></tr>`).join('')}</tbody></table></div>
+  <p class="mut" style="margin:10px 0 0;font-size:13px">Registrado por ${e(C[0].usuario||'—')}${C[0].f_ultima_modifica?' · '+fh(C[0].f_ultima_modifica):''}</p></div>`;document.body.appendChild(m)}
 const fx=d=>d?new Date(d+'T00:00').toLocaleDateString('es-BO',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).toUpperCase():'';
 const fc=d=>new Date(d+'T00:00').toLocaleDateString('es-BO',{weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).toUpperCase();
 const GR=['B3','B5','B8'],CIU={B3:'La Paz',B5:'Oruro',B8:'Cobija'},gOf=b=>String(b||'').slice(0,2).toUpperCase();
@@ -310,10 +358,10 @@ async function send(id,empty){
 }
 
 /* ================= PANEL ADMIN (#admin) ================= */
-const VER='29-nov · cartas de compromiso v2';
+const VER='04-dic · políticas de devolución (NAF)';
 const IC={plus:'<path d="M12 5v14M5 12h14"/>',mega:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',list:'<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4M12 16h4M8 11h.01M8 16h.01"/>',chart:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',box:'<path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>',phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',key:'<path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5" fill="currentColor"/>',clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',check:'<path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/>',file:'<path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',out:'<path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/>'};
 const ico=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
-const NAVI=[['nueva','plus','Nueva solicitud'],['com','mega','Comunicados DEV'],['cartas','file','Cartas de compromiso'],['lista','list','Solicitudes'],['dash','chart','Dashboard'],['oper','box','Operador'],['contactos','phone','Contactos'],['accesos','key','Accesos bodega']];
+const NAVI=[['nueva','plus','Nueva solicitud'],['com','mega','Comunicados DEV'],['cartas','file','Políticas de devolución'],['lista','list','Solicitudes'],['dash','chart','Dashboard'],['oper','box','Operador'],['contactos','phone','Contactos'],['accesos','key','Accesos bodega']];
 const act=k=>document.querySelectorAll('.nv').forEach(b=>b.classList.toggle('on',b.dataset.k==k));
 function go(k){({nueva,lista,com:comunicados,cartas:cartasAdmin,dash,oper,contactos,accesos})[k]()}
 async function admin(){
@@ -543,38 +591,34 @@ function sg(f){
 }
 
 /* ---- Cartas de compromiso (admin) ---- */
-const POL=['En el mes','1 mes antes','2 meses antes','3 meses antes','4 meses antes','6 meses antes','1 año antes'];let CA=[];
-const polNorm=v=>{const k=String(v||'').trim().toLowerCase().replace(/\s+/g,' ');return POL.find(p=>p.toLowerCase()==k)||''};
-const parseFecha=v=>{v=String(v||'').trim();let m=v.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);if(m)return `${m[3]}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;m=v.match(/^\d{4}-\d{2}-\d{2}/);return m?m[0]:''};
-function addCartaRow(x){x=x||{};$('#cr_l').insertAdjacentHTML('beforeend',`<div class="cr"><input class="k1" placeholder="Código SKU" value="${e(x.codigo||'')}"><input class="k2" placeholder="Descripción" value="${e(x.descripcion||'')}"><input class="k3" placeholder="Lote" value="${e(x.lote||'')}"><input class="k4" type="date" title="Fecha de vencimiento" value="${e(x.venc||'')}"><select class="k5"><option value="">Política…</option>${POL.map(p=>`<option ${x.pol==p?'selected':''}>${p}</option>`).join('')}</select><button class="x" onclick="this.parentElement.remove()">✕</button></div>`)}
-function cartaPegar(){const t=$('#ca_paste').value.trim();if(!t)return;
-  document.querySelectorAll('.cr').forEach(r=>{if(![...r.querySelectorAll('input')].some(i=>i.value))r.remove()});
-  t.split(/\r?\n/).forEach(l=>{const c=l.split('\t').map(z=>z.trim());if(c.every(z=>!z))return;addCartaRow({codigo:c[0],descripcion:c[1],lote:c[2],venc:parseFecha(c[3]),pol:polNorm(c[4])})});$('#ca_paste').value=''}
+const loadXLSX=()=>window.XLSX?Promise.resolve(window.XLSX):new Promise((ok,no)=>{const t=document.createElement('script');t.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';t.onload=()=>ok(window.XLSX);t.onerror=()=>no(new Error('No se pudo cargar el lector de Excel (revisa tu conexión)'));document.head.appendChild(t)});
+let PO=[],POF='';
 async function cartasAdmin(){act('cartas');
-  const r=await sb.from('cartas').select('*').order('laboratorio');
-  if(r.error)return $('#m').innerHTML='<div class="card">'+e(r.error.message)+'<br>¿Ya ejecutaste las migraciones 12 y 13?</div>';
-  CA=r.data||[];const labs=[...new Set(CA.map(c=>c.laboratorio))].sort();
-  $('#m').innerHTML=`<h2>📄 Cartas de compromiso</h2><p class="mut">Sube la carta (PDF de Torre de Control) una sola vez y agrega todos los productos que cubre. Las bodegas buscan por laboratorio y ven la lista con su carta.</p>
-  <div class="card"><h3>Subir carta</h3>
-  <div class="g2"><div><label class="mut">Laboratorio</label><input id="ca_lab" list="ca_labs" placeholder="Ej. DISTRIBUIDORA AMARAL LTDA."><datalist id="ca_labs">${labs.map(l=>`<option value="${e(l)}">`).join('')}</datalist></div><div><label class="mut">Carta en PDF</label><input id="ca_pdf" type="file" accept="application/pdf,.pdf"></div></div>
-  <label class="mut" style="display:block;margin-top:6px">Productos de la carta · código, descripción, lote, vencimiento y política</label><div id="cr_l"></div>
-  <div class="row"><button class="ghost" onclick="addCartaRow()">+ Agregar producto</button></div>
-  <details><summary>📋 Pegar varias filas desde Excel o NAF</summary><p class="mut" style="margin:6px 0">Una fila por producto, columnas separadas por tabulador, en este orden: código · descripción · lote · vencimiento (dd/mm/aaaa) · política (ej. 3 MESES ANTES).</p><textarea id="ca_paste" rows="4" placeholder="7896902200692&#9;FARMAX SUNLESS ACEITE BRONCEADOR FPS6 X 120ML&#9;L2301A&#9;31/03/2027&#9;3 MESES ANTES"></textarea><button class="ghost" onclick="cartaPegar()">Cargar filas pegadas</button></details>
-  <div class="row" style="margin-top:12px"><button onclick="cartaSubir()">⬆️ Subir carta y productos</button></div></div>
-  <div class="row" style="justify-content:space-between"><h3 style="margin:14px 0 8px">Cartas cargadas (${CA.length})</h3><input id="cal_q" placeholder="🔍 Buscar laboratorio, código o descripción" oninput="cartasAdminLista()" style="max-width:340px;margin:0"></div><div id="cal"></div>`;
-  addCartaRow();cartasAdminLista();
-}
-function cartasAdminLista(){const q=nrm($('#cal_q').value),L=CA.filter(c=>!q||nrm([c.laboratorio,c.codigo,c.descripcion,c.lote].join(' ')).includes(q));
-  $('#cal').innerHTML=L.length?`<div class="tw"><table style="min-width:980px"><thead><tr><th>LABORATORIO</th><th>CÓDIGO</th><th>DESCRIPCIÓN</th><th>LOTE</th><th>VENCE</th><th>POLÍTICA</th><th>CARTA</th><th></th></tr></thead><tbody>${L.map(c=>`<tr><td style="padding:8px"><b>${e(c.laboratorio)}</b></td><td><span class="sku">${e(c.codigo||'—')}</span></td><td>${e(c.descripcion||'')}</td><td>${e(c.lote||'—')}</td><td>${c.fecha_vencimiento?fd(c.fecha_vencimiento):'—'}</td><td>${c.politica?`<span class="pl">${e(c.politica)}</span>`:'—'}</td><td><a href="${e(c.pdf_url)}" target="_blank" rel="noopener">📄 Ver</a></td><td><button class="ghost" style="padding:6px 10px" onclick="cartaDel('${c.id}','${e(c.pdf_path||'')}')">Eliminar</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Aún no hay cartas cargadas.</p>'}
-async function cartaSubir(){const lab=$('#ca_lab').value.trim(),f=$('#ca_pdf').files[0],
-  rows=[...document.querySelectorAll('.cr')].map(r=>({codigo:r.querySelector('.k1').value.trim()||null,descripcion:r.querySelector('.k2').value.trim()||null,lote:r.querySelector('.k3').value.trim()||null,fecha_vencimiento:r.querySelector('.k4').value||null,politica:r.querySelector('.k5').value||null})).filter(x=>x.codigo||x.descripcion);
-  if(!lab||!f)return alert('Escribe el laboratorio y elige el PDF');if(!/\.pdf$/i.test(f.name))return alert('El archivo debe ser un PDF');if(!rows.length)return alert('Agrega al menos un producto');
-  if(rows.some(x=>!x.politica)&&!confirm('Hay productos sin política de devolución. ¿Subir igual?'))return;
-  const p='cartas/'+Date.now()+'_'+f.name.replace(/[^\w.]/g,'_'),u=await sb.storage.from('docs').upload(p,f,{contentType:'application/pdf'});if(u.error)return alert(u.error.message);
-  const url=sb.storage.from('docs').getPublicUrl(p).data.publicUrl,r=await sb.from('cartas').insert(rows.map(x=>({...x,laboratorio:lab,pdf_url:url,pdf_path:p})));
-  r.error?alert(r.error.message+'\n¿Ya ejecutaste las migraciones 12 y 13?'):cartasAdmin()}
-async function cartaDel(id,path){if(!confirm('¿Eliminar este producto de las cartas? Las bodegas dejarán de verlo.'))return;
-  if(await prot('admin_eliminar_carta',{p_id:id})){if(path&&!CA.some(x=>x.id!=id&&x.pdf_path==path))sb.storage.from('docs').remove([path]);cartasAdmin()}}
+  const r=await sb.rpc('admin_pol_info'),m=r.error?null:r.data;
+  $('#m').innerHTML=`<h2>📄 Políticas de devolución</h2><p class="mut">Sube el Excel exportado de NAF (hoja DB). Se lee en tu navegador y reemplaza la base que ven las bodegas.</p>
+  <div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Base actual</h3>${r.error?`<span class="tag" style="background:#fde8e6;color:#c0392b">⚠ ${e(r.error.message)} · ¿Ya ejecutaste la migración 14?</span>`:m?'<span class="tag st ok">✅ Publicada</span>':'<span class="tag st">Aún sin datos</span>'}</div>
+  ${m?`<div class="kpis" style="margin:12px 0 0">${[['Última carga',fh(m.cargado_at)],['Archivo',m.archivo||'—'],['Artículos',(m.articulos||0).toLocaleString('es-BO')],['Proveedores',(m.proveedores||0).toLocaleString('es-BO')],['Cartas',(m.cartas||0).toLocaleString('es-BO')]].map(([k,v])=>`<div class="kpi"><b style="font-size:19px;word-break:break-word">${e(v)}</b><span>${k}</span></div>`).join('')}</div>`:''}</div>
+  <div class="card"><h3>Actualizar con un Excel nuevo</h3><input id="po_f" type="file" accept=".xlsx,.xls" onchange="PO=[];$('#po_pv').innerHTML=''"><div class="row"><button onclick="polLeer()">📖 Leer archivo</button></div><div id="po_pv"></div></div>
+  <h3>Vista de prueba · así la ven las bodegas</h3><div id="pvh"></div>`;
+  polView('#pvh','admin')}
+async function polLeer(){const f=$('#po_f').files[0];if(!f)return alert('Elige primero el archivo Excel');const st=$('#po_pv');st.innerHTML='<p class="mut">Leyendo el archivo… puede tardar unos segundos.</p>';
+  try{const X=await loadXLSX(),wb=X.read(await f.arrayBuffer(),{type:'array'}),ws=wb.Sheets['DB']||wb.Sheets[wb.SheetNames[0]],raw=X.utils.sheet_to_json(ws,{defval:null,raw:true}),
+    miss=['ORIGEN','NO_ARTI','NOMBRE_ARTI','NOMBRE_LAB','POLITICA_DEVOLUCION'].filter(k=>!raw.length||!(k in raw[0]));
+    if(miss.length)return st.innerHTML=`<div class="note">El archivo no tiene las columnas: <b>${miss.join(', ')}</b>.</div>`;
+    const xs=v=>v==null||String(v).trim()===''?null:String(v).trim(),sr=v=>Math.round((v-25569)*86400)*1000,
+      xd=v=>{if(v==null||v==='')return null;if(v instanceof Date)return v.toISOString().slice(0,10);if(typeof v=='number')return new Date(sr(v)).toISOString().slice(0,10);const q=String(v).match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);return q?`${q[3]}-${q[2].padStart(2,'0')}-${q[1].padStart(2,'0')}`:String(v).slice(0,10)},
+      xt=v=>{if(v==null||v==='')return null;if(typeof v=='number')return new Date(sr(v)).toISOString().slice(0,19);if(v instanceof Date)return v.toISOString().slice(0,19);return String(v).replace(' ','T').slice(0,19)};
+    PO=raw.map(r=>({origen:xs(r.ORIGEN),no_arti:xs(r.NO_ARTI),nombre_arti:xs(r.NOMBRE_ARTI),codigo_lab:xs(r.CODIGO_LAB),nombre_lab:xs(r.NOMBRE_LAB),tipo_nego:xs(r.TIPO_NEGO),no_prove:xs(r.NO_PROVE),nombre_prove:xs(r.NOMBRE_PROVE),numero_site:xs(r.NUMERO_SITE),politica:xs(r.POLITICA_DEVOLUCION),no_lote:xs(r.NO_LOTE),f_devolucion:xd(r.F_DEVOLUCION),f_vencimiento:xd(r.F_VENCIMIENTO),observacion:xs(r.OBSERVACION),usuario:xs(r.USUARIO),f_ultima_modifica:xt(r.F_ULTIMA_MODIFICA)})).filter(r=>r.origen&&r.no_arti);
+    POF=f.name;const c=o=>PO.filter(r=>r.origen==o).length,L=n=>n.toLocaleString('es-BO');
+    st.innerHTML=`<div class="kpis"><div class="kpi"><b>${L(PO.length)}</b><span>Filas leídas</span></div><div class="kpi"><b>${L(c('LINEA'))}</b><span>Artículos (LINEA)</span></div><div class="kpi"><b>${L(c('PROVE'))}</b><span>Políticas por proveedor (PROVE)</span></div><div class="kpi"><b>${L(c('CARTA'))}</b><span>Cartas (CARTA)</span></div><div class="kpi"><b>${L(new Set(PO.filter(r=>r.origen=='LINEA').map(r=>r.nombre_lab)).size)}</b><span>Laboratorios</span></div></div>
+    ${c('LINEA')?'<div class="row"><button onclick="polSubir()">⬆️ Publicar para las bodegas</button><span class="mut">Reemplaza la base actual. Pide la clave maestra.</span></div>':'<div class="note">No hay filas con ORIGEN = LINEA. Revisa que sea el archivo correcto.</div>'}`
+  }catch(er){st.innerHTML=`<div class="note">No se pudo leer el archivo: ${e(er.message)}</div>`}}
+async function polSubir(){if(!PO.length)return;const st=$('#po_pv'),B=1500,n=PO.length,L=x=>x.toLocaleString('es-BO');st.insertAdjacentHTML('beforeend','<div id="po_b" style="margin-top:12px"></div>');
+  const fail=()=>{$('#po_b').innerHTML='<div class="note">Se canceló o falló la carga. No se publicó nada: las bodegas siguen viendo la base anterior.</div>'};
+  for(let i=0;i<n;i+=B){const r=await prot('pol_cargar',{p_reset:i==0,p_filas:PO.slice(i,i+B)});if(!r)return fail();
+    $('#po_b').innerHTML=`<div class="sb"><i class="p" style="width:${Math.round(Math.min(i+B,n)/n*100)}%"></i></div><span class="mut">Subiendo ${L(Math.min(i+B,n))} de ${L(n)} filas…</span>`}
+  $('#po_b').innerHTML='<span class="mut">Publicando…</span>';const r=await prot('pol_publicar',{p_archivo:POF});if(!r)return fail();
+  PO=[];alert(`Base publicada: ${L(r.filas||n)} filas. Las bodegas ya ven los datos nuevos.`);cartasAdmin()}
 
 /* ---- Comunicados DEV ---- */
 const getCom=()=>{const c={plantilla:'dev',asunto:$('#cm_asunto').value.trim(),regionales:$('#cm_reg').value.trim(),nota:$('#cm_nota').value.trim(),proveedores:$('#cm_prov').value.trim(),extras:$('#cm_ext').value.trim()};
